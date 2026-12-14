@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masaya</title>
+  <link rel="icon" href="masaya-mark-dark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --scale: 1.28;
+      --ink: #0e0c16;
+      --paper: #f6f5f8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { color-scheme: light; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e4e2e8;
+      color: var(--ink);
+      font-family: Outfit, "Segoe UI", sans-serif;
+    }
+
+    .stage {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px 40px;
+      padding: 28px;
+    }
+
+    .slot {
+      position: relative;
+      width: calc(3.5in * var(--scale));
+      height: calc(2in * var(--scale));
+    }
+
+    .card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 3.5in;
+      height: 2in;
+      transform: scale(var(--scale));
+      transform-origin: top left;
+      overflow: hidden;
+      box-shadow:
+        0 1px 1px rgba(14, 12, 22, 0.05),
+        0 18px 40px rgba(14, 12, 22, 0.16);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .card.front {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .front-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.18in 0.22in;
+    }
+
+    .logo {
+      height: 1.46in;
+      width: auto;
+      display: block;
+    }
+
+    .card.back {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .card.back::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0.07in;
+      background: var(--ink);
+    }
+
+    .back-inner {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0.18in 0.22in 0.18in 0.26in;
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 0.12in;
+    }
+
+    .mini {
+      height: 0.46in;
+      width: auto;
+      display: block;
+      flex: none;
+    }
+
+    .co {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      text-indent: 0.34em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .contacts {
+      list-style: none;
+      margin: 0.16in 0 0;
+      padding: 0.12in 0 0;
+      border-top: 1px solid rgba(14, 12, 22, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 0.08in;
+    }
+
+    .contacts li {
+      display: flex;
+      align-items: center;
+      gap: 0.07in;
+      min-width: 0;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .contacts li.place { align-items: flex-start; }
+
+    .contacts li.place svg { margin-top: 1px; }
+
+    .contacts svg {
+      width: 13px;
+      height: 13px;
+      flex: none;
+    }
+
+    .address {
+      line-height: 1.3;
+    }
+
+    .email {
+      display: inline-block;
+      min-width: 1.7in;
+      min-height: 1.15em;
+      border-bottom: 1px solid rgba(14, 12, 22, 0.35);
+      outline: none;
+      cursor: text;
+    }
+
+    .email:not(:empty) {
+      border-bottom-color: transparent;
+    }
+
+    .email:focus {
+      border-bottom-color: var(--ink);
+    }
+
+    @media (max-width: 980px) {
+      :root { --scale: 1.32; }
+    }
+
+    @media (max-width: 460px) {
+      :root { --scale: 0.95; }
+    }
+
+    @media (min-width: 1280px) {
+      :root { --scale: 1.42; }
+    }
+
+    @media print {
+      :root { --scale: 1; }
+
+      @page {
+        size: 3.5in 2in;
+        margin: 0;
+      }
+
+      body {
+        display: block;
+        min-height: 0;
+        background: white;
+      }
+
+      .stage {
+        display: block;
+        padding: 0;
+      }
+
+      .slot {
+        width: 3.5in;
+        height: 2in;
+        break-after: page;
+        page-break-after: always;
+      }
+
+      .slot:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+
+      .card {
+        transform: none;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="slot">
+      <article class="card front" aria-label="Card front">
+        <div class="front-inner">
+          <img class="logo" src="masaya-logo.png" alt="Masaya">
+        </div>
+      </article>
+    </div>
+    <div class="slot">
+      <article class="card back" aria-label="Card back">
+        <div class="back-inner">
+          <div class="identity">
+            <img class="mini" src="masaya-mark-dark.png" alt="">
+            <p class="co">Masaya</p>
+          </div>
+          <ul class="contacts">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 3.5h2.8l1.4 3.6-2 1.2a12 12 0 0 0 5.5 5.5l1.2-2 3.6 1.4V16a2 2 0 0 1-2.2 2A15.2 15.2 0 0 1 6 6.7 2 2 0 0 1 8 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+              <span>0120 445 6111</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M4 7.2 12 13l8-5.8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+              <span class="email" contenteditable="true" spellcheck="false" role="textbox" aria-label="Email">support.masaya@gmail.com</span>
+            </li>
+            <li class="place">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s6-5.1 6-10a6 6 0 1 0-12 0c0 4.9 6 10 6 10Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                <circle cx="12" cy="11" r="1.7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+              <span class="address">5A Granada Street, Roxy, Heliopolis</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var KEY = "masaya-card-email-v3";
+      var email = document.querySelector(".email");
+      try {
+        var saved = localStorage.getItem(KEY);
+        if (saved) email.textContent = saved;
+      } catch (error) {}
+      email.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") event.preventDefault();
+      });
+      email.addEventListener("input", function () {
+        try {
+          localStorage.setItem(KEY, email.textContent.trim());
+        } catch (error) {}
+      });
+    })();
+  </script>
+</body>
+</html>
